@@ -36,3 +36,129 @@ Stack trace:
 REQUEST_URI=/index.php?r=reserva/admin
 HTTP_REFERER=http://localhost:8000/index.php?r=site/login
 ---
+2026/07/24 22:28:19 [error] [exception.CHttpException.404] CHttpException: Unable to resolve the request "reservas/index". in /var/www/html/vendor/yiisoft/yii/framework/web/CWebApplication.php:286
+Stack trace:
+#0 /var/www/html/vendor/yiisoft/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('reservas/index')
+#1 /var/www/html/vendor/yiisoft/yii/framework/base/CApplication.php(185): CWebApplication->processRequest()
+#2 /var/www/html/index.php(10): CApplication->run()
+#3 {main}
+REQUEST_URI=/index.php?r=reservas/index
+---
+2026/07/24 22:38:22 [error] [php] include(MigrateCommand.php): failed to open stream: No such file or directory (/var/www/html/vendor/yiisoft/yii/framework/YiiBase.php:463)
+Stack trace:
+#0 /var/www/html/vendor/yiisoft/yii/framework/YiiBase.php(463): include()
+#1 unknown(0): autoload()
+#2 /var/www/html/protected/yiic.php(14): spl_autoload_call()
+
+2026/07/24 22:39:32 [error] [system.db.CDbCommand] CDbCommand::fetchAll() failed: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'yii_reservas.tbl_migration' doesn't exist. The SQL statement executed was: SHOW FULL COLUMNS FROM `tbl_migration`.
+2026/07/24 22:39:35 [error] [system.db.CDbCommand] CDbCommand::execute() failed: SQLSTATE[42S01]: Base table or view already exists: 1050 Table 'sala' already exists. The SQL statement executed was: CREATE TABLE `sala` (
+	`id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+	`nome` varchar(255) NOT NULL,
+	`capacidade` int(11) NOT NULL
+).
+2026/07/24 22:39:35 [error] [exception.CDbException] CDbException: CDbCommand failed to execute the SQL statement: SQLSTATE[42S01]: Base table or view already exists: 1050 Table 'sala' already exists. The SQL statement executed was: CREATE TABLE `sala` (
+	`id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+	`nome` varchar(255) NOT NULL,
+	`capacidade` int(11) NOT NULL
+) in /var/www/html/vendor/yiisoft/yii/framework/db/CDbCommand.php:358
+Stack trace:
+#0 /var/www/html/vendor/yiisoft/yii/framework/db/CDbCommand.php(1352): CDbCommand->execute()
+#1 /var/www/html/vendor/yiisoft/yii/framework/db/CDbMigration.php(250): CDbCommand->createTable('sala', Array, NULL)
+#2 /var/www/html/protected/migrations/m240725_000001_create_tables.php(5): CDbMigration->createTable('sala', Array)
+#3 /var/www/html/vendor/yiisoft/yii/framework/cli/commands/MigrateCommand.php(415): m240725_000001_create_tables->up()
+#4 /var/www/html/vendor/yiisoft/yii/framework/cli/commands/MigrateCommand.php(109): MigrateCommand->migrateUp('m240725_000001_...')
+#5 [internal function]: MigrateCommand->actionUp(Array)
+#6 /var/www/html/vendor/yiisoft/yii/framework/console/CConsoleCommand.php(177): ReflectionMethod->invokeArgs(Object(MigrateCommand), Array)
+#7 /var/www/html/vendor/yiisoft/yii/framework/console/CConsoleCommandRunner.php(71): CConsoleCommand->run(Array)
+#8 /var/www/html/vendor/yiisoft/yii/framework/console/CConsoleApplication.php(92): CConsoleCommandRunner->run(Array)
+#9 /var/www/html/vendor/yiisoft/yii/framework/base/CApplication.php(185): CConsoleApplication->processRequest()
+#10 /var/www/html/protected/yiic.php(10): CApplication->run()
+#11 {main}
+---
+2026/07/24 22:41:20 [error] [system.db.CDbCommand] CDbCommand::execute() failed: SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'string(150) NOT NULL,
+	`responsavel` string(100) NOT NULL,
+	`inicio` datetime NO' at line 4. The SQL statement executed was: CREATE TABLE `reserva` (
+	`id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+	`sala_id` int(11) NOT NULL,
+	`titulo` string(150) NOT NULL,
+	`responsavel` string(100) NOT NULL,
+	`inicio` datetime NOT NULL,
+	`fim` datetime NOT NULL,
+	`status` ENUM('confirmada', 'cancelada') NOT NULL DEFAULT 'confirmada',
+	`criado_em` datetime NOT NULL
+).
+2026/07/24 22:41:20 [error] [exception.CDbException] CDbException: CDbCommand failed to execute the SQL statement: SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'string(150) NOT NULL,
+	`responsavel` string(100) NOT NULL,
+	`inicio` datetime NO' at line 4. The SQL statement executed was: CREATE TABLE `reserva` (
+	`id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+	`sala_id` int(11) NOT NULL,
+	`titulo` string(150) NOT NULL,
+	`responsavel` string(100) NOT NULL,
+	`inicio` datetime NOT NULL,
+	`fim` datetime NOT NULL,
+	`status` ENUM('confirmada', 'cancelada') NOT NULL DEFAULT 'confirmada',
+	`criado_em` datetime NOT NULL
+) in /var/www/html/vendor/yiisoft/yii/framework/db/CDbCommand.php:358
+Stack trace:
+#0 /var/www/html/vendor/yiisoft/yii/framework/db/CDbCommand.php(1352): CDbCommand->execute()
+#1 /var/www/html/vendor/yiisoft/yii/framework/db/CDbMigration.php(250): CDbCommand->createTable('reserva', Array, NULL)
+#2 /var/www/html/protected/migrations/m240725_000001_create_tables.php(10): CDbMigration->createTable('reserva', Array)
+#3 /var/www/html/vendor/yiisoft/yii/framework/cli/commands/MigrateCommand.php(415): m240725_000001_create_tables->up()
+#4 /var/www/html/vendor/yiisoft/yii/framework/cli/commands/MigrateCommand.php(109): MigrateCommand->migrateUp('m240725_000001_...')
+#5 [internal function]: MigrateCommand->actionUp(Array)
+#6 /var/www/html/vendor/yiisoft/yii/framework/console/CConsoleCommand.php(177): ReflectionMethod->invokeArgs(Object(MigrateCommand), Array)
+#7 /var/www/html/vendor/yiisoft/yii/framework/console/CConsoleCommandRunner.php(71): CConsoleCommand->run(Array)
+#8 /var/www/html/vendor/yiisoft/yii/framework/console/CConsoleApplication.php(92): CConsoleCommandRunner->run(Array)
+#9 /var/www/html/vendor/yiisoft/yii/framework/base/CApplication.php(185): CConsoleApplication->processRequest()
+#10 /var/www/html/protected/yiic.php(10): CApplication->run()
+#11 {main}
+---
+2026/07/24 22:46:36 [warning] [application] Failed to set unsafe attribute "criado_em" of "Reserva".
+in /var/www/html/protected/controllers/ReservaController.php (65)
+in /var/www/html/index.php (10)
+2026/07/24 22:46:43 [warning] [application] Failed to set unsafe attribute "criado_em" of "Reserva".
+in /var/www/html/protected/controllers/ReservaController.php (65)
+in /var/www/html/index.php (10)
+2026/07/24 22:46:43 [error] [system.db.CDbCommand] CDbCommand::execute() failed: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect datetime value: '14:00' for column 'inicio' at row 1. The SQL statement executed was: INSERT INTO `reserva` (`status`, `sala_id`, `titulo`, `responsavel`, `inicio`, `fim`, `criado_em`) VALUES (:yp0, :yp1, :yp2, :yp3, :yp4, :yp5, NOW()). Bound with :yp0='confirmada', :yp1=1, :yp2='Teste de Validação', :yp3='Luiggi Sales', :yp4='14:00', :yp5='16:00'.
+in /var/www/html/protected/controllers/ReservaController.php (66)
+in /var/www/html/index.php (10)
+2026/07/24 22:46:43 [error] [exception.CDbException] CDbException: CDbCommand failed to execute the SQL statement: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect datetime value: '14:00' for column 'inicio' at row 1. The SQL statement executed was: INSERT INTO `reserva` (`status`, `sala_id`, `titulo`, `responsavel`, `inicio`, `fim`, `criado_em`) VALUES (:yp0, :yp1, :yp2, :yp3, :yp4, :yp5, NOW()). Bound with :yp0='confirmada', :yp1=1, :yp2='Teste de Validação', :yp3='Luiggi Sales', :yp4='14:00', :yp5='16:00' in /var/www/html/vendor/yiisoft/yii/framework/db/CDbCommand.php:358
+Stack trace:
+#0 /var/www/html/vendor/yiisoft/yii/framework/db/ar/CActiveRecord.php(1083): CDbCommand->execute()
+#1 /var/www/html/vendor/yiisoft/yii/framework/db/ar/CActiveRecord.php(811): CActiveRecord->insert(NULL)
+#2 /var/www/html/protected/controllers/ReservaController.php(66): CActiveRecord->save()
+#3 /var/www/html/vendor/yiisoft/yii/framework/web/actions/CInlineAction.php(49): ReservaController->actionCreate()
+#4 /var/www/html/vendor/yiisoft/yii/framework/web/CController.php(308): CInlineAction->runWithParams(Array)
+#5 /var/www/html/vendor/yiisoft/yii/framework/web/filters/CFilterChain.php(134): CController->runAction(Object(CInlineAction))
+#6 /var/www/html/vendor/yiisoft/yii/framework/web/filters/CFilter.php(40): CFilterChain->run()
+#7 /var/www/html/vendor/yiisoft/yii/framework/web/CController.php(1148): CFilter->filter(Object(CFilterChain))
+#8 /var/www/html/vendor/yiisoft/yii/framework/web/filters/CInlineFilter.php(58): CController->filterAccessControl(Object(CFilterChain))
+#9 /var/www/html/vendor/yiisoft/yii/framework/web/filters/CFilterChain.php(131): CInlineFilter->filter(Object(CFilterChain))
+#10 /var/www/html/vendor/yiisoft/yii/framework/web/CController.php(291): CFilterChain->run()
+#11 /var/www/html/vendor/yiisoft/yii/framework/web/CController.php(265): CController->runActionWithFilters(Object(CInlineAction), Array)
+#12 /var/www/html/vendor/yiisoft/yii/framework/web/CWebApplication.php(282): CController->run('create')
+#13 /var/www/html/vendor/yiisoft/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('reserva/create')
+#14 /var/www/html/vendor/yiisoft/yii/framework/base/CApplication.php(185): CWebApplication->processRequest()
+#15 /var/www/html/index.php(10): CApplication->run()
+#16 {main}
+REQUEST_URI=/index.php?r=reserva/create
+HTTP_REFERER=http://localhost:8000/index.php?r=reserva/create
+---
+2026/07/24 23:03:00 [warning] [application] Failed to set unsafe attribute "criado_em" of "Reserva".
+in /var/www/html/protected/controllers/ReservaController.php (65)
+in /var/www/html/index.php (10)
+2026/07/24 23:06:52 [warning] [application] Failed to set unsafe attribute "criado_em" of "Reserva".
+in /var/www/html/protected/controllers/ReservaController.php (65)
+in /var/www/html/index.php (10)
+2026/07/24 23:10:25 [warning] [application] Failed to set unsafe attribute "criado_em" of "Reserva".
+in /var/www/html/protected/controllers/ReservaController.php (65)
+in /var/www/html/index.php (10)
+2026/07/24 23:10:56 [warning] [application] Failed to set unsafe attribute "criado_em" of "Reserva".
+in /var/www/html/protected/controllers/ReservaController.php (65)
+in /var/www/html/index.php (10)
+2026/07/24 23:11:13 [warning] [application] Failed to set unsafe attribute "criado_em" of "Reserva".
+in /var/www/html/protected/controllers/ReservaController.php (65)
+in /var/www/html/index.php (10)
+2026/07/24 23:29:05 [warning] [application] Failed to set unsafe attribute "criado_em" of "Reserva".
+in /var/www/html/protected/controllers/ReservaController.php (89)
+in /var/www/html/index.php (10)

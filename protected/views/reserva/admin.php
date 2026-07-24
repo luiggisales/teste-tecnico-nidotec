@@ -4,12 +4,12 @@
 
 $this->breadcrumbs=array(
 	'Reservas'=>array('index'),
-	'Manage',
+	'Gerenciar',
 );
 
 $this->menu=array(
-	array('label'=>'List Reserva', 'url'=>array('index')),
-	array('label'=>'Create Reserva', 'url'=>array('create')),
+	array('label'=>'Listar Reservas', 'url'=>array('index')),
+	array('label'=>'Criar Reserva', 'url'=>array('create')),
 );
 
 Yii::app()->clientScript->registerScript('search', "
@@ -26,14 +26,9 @@ $('.search-form form').submit(function(){
 ");
 ?>
 
-<h1>Manage Reservas</h1>
+<h1>Gerenciar Reservas</h1>
 
-<p>
-You may optionally enter a comparison operator (<b>&lt;</b>, <b>&lt;=</b>, <b>&gt;</b>, <b>&gt;=</b>, <b>&lt;&gt;</b>
-or <b>=</b>) at the beginning of each of your search values to specify how the comparison should be done.
-</p>
-
-<?php echo CHtml::link('Advanced Search','#',array('class'=>'search-button')); ?>
+<?php echo CHtml::link('Busca Avançada','#',array('class'=>'search-button')); ?>
 <div class="search-form" style="display:none">
 <?php $this->renderPartial('_search',array(
 	'model'=>$model,
@@ -49,6 +44,8 @@ or <b>=</b>) at the beginning of each of your search values to specify how the c
         array(
             'name' => 'sala_id',
             'value' => '$data->sala->nome',
+            'header' => 'Sala',
+            'filter' => CHtml::listData(Sala::model()->findAll(array('order'=>'nome ASC')), 'id', 'nome'), 
         ),
         array(
             'name' => 'inicio',
@@ -63,10 +60,6 @@ or <b>=</b>) at the beginning of each of your search values to specify how the c
             'value' => '$data->status === "confirmada" ? "<span style=\"color:green; font-weight:bold;\">Confirmada</span>" : "<span style=\"color:red; font-weight:bold;\">Cancelada</span>"',
             'type' => 'raw', // Permite renderizar o HTML das cores
         ),
-		/*
-		'status',
-		'criado_em',
-		*/
 		array(
             'class'=>'CButtonColumn',
             'template'=>'{view}{update}{cancelar}',

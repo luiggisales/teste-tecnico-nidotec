@@ -2,8 +2,8 @@
 
 class Reserva extends CActiveRecord
 {
-    public $data_inicio_filtro;
-    public $data_fim_filtro;
+    public $inicio_data, $inicio_hora, $fim_data, $fim_hora;
+    public $data_inicio_filtro, $data_fim_filtro;
 
     public static function model($className=__CLASS__)
     {
@@ -18,22 +18,52 @@ class Reserva extends CActiveRecord
     public function rules()
     {
         return array(
-            array('sala_id, titulo, responsavel, inicio, fim', 'required'),
-            array('sala_id', 'numerical', 'integerOnly'=>true),
-            array('titulo', 'length', 'max'=>150),
-            array('responsavel', 'length', 'max'=>100),
+            array('sala_id, titulo, responsavel', 'required', 'message' => 'O campo {attribute} é obrigatório.'),
+            array('sala_id', 'numerical', 'integerOnly'=>true, 'message' => 'Selecione uma sala válida.'),
+            array('titulo', 'length', 'max'=>150, 'message' => 'O título deve ter no máximo 150 caracteres.'),
+            array('responsavel', 'length', 'max'=>100, 'message' => 'O nome do responsável deve ter no máximo 100 caracteres.'),
             array('status', 'in', 'range'=>array('confirmada', 'cancelada')),
             
-            // Validação de datas: início deve ser antes do fim
-            array('inicio', 'compare', 'compareAttribute'=>'fim', 'operator'=>'<', 'message'=>'A data/hora de início deve ser anterior ao fim.'),
+            // Validação de lógica: Início deve ser antes do Fim (agora usa os campos combinados)
+            array('inicio', 'compare', 'compareAttribute'=>'fim', 'operator'=>'<', 'message' => 'A data/hora de início deve ser anterior à data/hora de fim.'),
             
-            // REGRA DE NEGÓCIO PRINCIPAL: Validação de sobreposição
+            // Regra principal: Sobreposição de horários
             array('sala_id, inicio, fim', 'checkOverlap'),
             
-            // Filtros seguros para a busca
-            array('data_inicio_filtro, data_fim_filtro', 'safe', 'on'=>'search'),
+            // Campos virtuais seguros
+            array('inicio_data, inicio_hora, fim_data, fim_hora, data_inicio_filtro, data_fim_filtro', 'safe'),
             array('id, sala_id, titulo, responsavel, inicio, fim, status, criado_em', 'safe', 'on'=>'search'),
         );
+    }
+
+    // Separa a data e hora do banco para o formulário
+    protected function afterFind()
+    {
+        parent::afterFind();
+        if(!empty($this->inicio)) {
+            $this->inicio_data = date('Y-m-d', strtotime($this->inicio));
+            $this->inicio_hora = date('H:i', strtotime($this->inicio));
+        }
+        if(!empty($this->fim)) {
+            $this->fim_data = date('Y-m-d', strtotime($this->fim));
+            $this->fim_hora = date('H:i', strtotime($this->fim));
+        }
+    }
+
+    // Junta a data e hora do formulário para salvar no banco
+    protected function beforeValidate()
+    {
+        if(parent::beforeValidate())
+        {
+            if(!empty($this->inicio_data) && !empty($this->inicio_hora)) {
+                $this->inicio = $this->inicio_data . ' ' . $this->inicio_hora . ':00';
+            }
+            if(!empty($this->fim_data) && !empty($this->fim_hora)) {
+                $this->fim = $this->fim_data . ' ' . $this->fim_hora . ':00';
+            }
+            return true;
+        }
+        return false;
     }
 
     public function relations()

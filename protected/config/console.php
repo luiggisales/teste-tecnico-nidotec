@@ -1,29 +1,43 @@
 <?php
 
-// This is the configuration for yiic console application.
-// Any writable CConsoleApplication properties can be configured here.
 return array(
-	'basePath'=>dirname(__FILE__).DIRECTORY_SEPARATOR.'..',
-	'name'=>'My Console Application',
+    'basePath' => dirname(__FILE__).DIRECTORY_SEPARATOR.'..',
+    'name' => 'Console Application',
+    'preload' => array('log'),
 
-	// preloading 'log' component
-	'preload'=>array('log'),
+    'import' => array(
+        'application.models.*',
+        'application.components.*',
+    ),
 
-	// application components
-	'components'=>array(
-
-		// database settings are configured in database.php
-		'db'=>require(dirname(__FILE__).'/database.php'),
-
-		'log'=>array(
-			'class'=>'CLogRouter',
-			'routes'=>array(
-				array(
-					'class'=>'CFileLogRoute',
-					'levels'=>'error, warning',
-				),
-			),
-		),
-
-	),
+    'components' => array(
+        'db' => array(
+            'connectionString' => sprintf(
+                'mysql:host=%s;dbname=%s',
+                getenv('DB_HOST') ?: 'db',
+                getenv('DB_DATABASE') ?: 'yii_reservas'
+            ),
+            'emulatePrepare' => true,
+            'username' => getenv('DB_USERNAME') ?: 'yii_user',
+            'password' => getenv('DB_PASSWORD') ?: '1234',
+            'charset' => 'utf8',
+        ),
+        'log' => array(
+            'class' => 'CLogRouter',
+            'routes' => array(
+                array(
+                    'class' => 'CFileLogRoute',
+                    'levels' => 'error, warning',
+                ),
+            ),
+        ),
+    ),
+    
+    // Configuração do comando migrate com caminho absoluto
+    'commandMap' => array(
+        'migrate' => array(
+            'class' => 'system.cli.commands.MigrateCommand',
+            'migrationPath' => 'application.migrations',
+        ),
+    ),
 );
